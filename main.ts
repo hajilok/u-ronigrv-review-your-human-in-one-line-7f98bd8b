@@ -14,6 +14,10 @@ if ([...REVIEW].length < 1 || [...REVIEW].length > 140) {
 if (!/\S/.test(REVIEW) || REVIEW.includes("\n")) {
   throw new Error("review must be a single non-blank line");
 }
+// Criterion 1 of the judge's brief: the line must carry a star rating.
+if (!/[★☆]{5}/.test(REVIEW)) {
+  throw new Error("review must carry a five-star rating");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", REVIEW, "utf8");
